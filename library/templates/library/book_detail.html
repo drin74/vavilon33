@@ -1,0 +1,25 @@
+<!-- library/templates/library/book_detail.html -->
+{% extends 'library/base.html' %}
+
+{% block content %}
+<div class="book-meta">
+    <h2>{{ title }}</h2>
+    <p><strong>Автор:</strong> {{ author }} | <strong>Год:</strong> {{ year }} | <strong>Полка:</strong> {{ shelf }}</p>
+    <p><strong>Адрес книги:</strong> {{ book_hash }} | <strong>Страница {{ page }} из {{ total_pages }}</strong></p>
+</div>
+
+<div class="page-lines">
+    {% for line in page_lines %}
+        <p>{{ line }}</p>
+    {% endfor %}
+</div>
+
+<div class="pagination">
+    {% if page > 1 %}
+        <a href="?page={{ page|add:"-1" }}">← Предыдущая страница</a>
+    {% endif %}
+    {% if page < total_pages %}
+        <a href="?page={{ page|add:"1" }}">Следующая страница →</a>
+    {% endif %}
+</div>
+{% endblock %}
